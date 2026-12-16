@@ -1,14 +1,27 @@
 
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tim Littau | Akkordeonist & Pianist</title>
-<meta name="description" content="Tim Littau – Akkordeonist, Pianist und Musikpädagoge. Konzerte, Auszeichnungen und musikalische Projekte.">
-<link rel="canonical" href="https://timlittau.github.io/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tim Littau | Accordionist & Pianist</title>
+
+<meta name="description" content="Offizielle Künstlerwebsite von Tim Littau – Akkordeonist, Pianist und Musikpädagoge. Konzerte, internationale Auftritte und musikalische Projekte.">
+
+<meta name="theme-color" content="#111111">
 
 <style>
+
+:root {
+  --bg: #111111;
+  --surface: #191919;
+  --gold: #c6ae89;
+  --white: #f5f2ed;
+  --muted: #aaa7a2;
+  --line: rgba(255,255,255,.12);
+}
 
 * {
   box-sizing: border-box;
@@ -16,339 +29,723 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+  scroll-padding-top: 85px;
 }
 
 body {
   margin: 0;
-  background: #fafafa;
-  color: #171717;
-  font: 16px/1.7 system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+body.menu-open {
+  overflow: hidden;
 }
 
 a {
   color: inherit;
+  text-decoration: none;
 }
 
 button {
   font: inherit;
   cursor: pointer;
-  background: transparent;
-  color: inherit;
-  border: 1px solid #888;
-  padding: 5px 12px;
 }
 
-button[aria-pressed="true"] {
-  background: white;
-  color: black;
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: none;
 }
+
+h1, h2, h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(36px, 5vw, 65px);
+  margin: 14px 0 30px;
+}
+
+h3 {
+  font-size: 25px;
+  margin: 10px 0;
+}
+
+p {
+  color: var(--muted);
+}
+
+.eyebrow {
+  display: block;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+
+.container {
+  width: min(1180px, 88%);
+  margin: auto;
+}
+
+.section {
+  padding: 100px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 25px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  transition: .25s;
+}
+
+.button:hover {
+  background: var(--gold);
+  color: #111;
+}
+
+.button-filled {
+  background: var(--gold);
+  color: #111;
+}
+
+/* NAVIGATION */
 
 header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: #111;
-  color: white;
+  background: rgba(17,17,17,.97);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  min-height: 76px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 18px 5%;
-  flex-wrap: wrap;
 }
 
 .brand {
-  letter-spacing: .23em;
-  text-decoration: none;
+  font-size: 15px;
+  letter-spacing: .22em;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 nav {
   display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 19px;
 }
 
 nav a {
   font-size: 12px;
-  text-decoration: none;
+  color: var(--muted);
+  transition: .2s;
 }
 
 nav a:hover {
-  opacity: .6;
+  color: var(--gold);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.languages {
+  display: flex;
+  gap: 8px;
+}
+
+.languages button {
+  background: none;
+  border: 0;
+  color: #888;
+  padding: 5px;
+  font-size: 12px;
+}
+
+.languages button.active {
+  color: var(--gold);
+  border-bottom: 1px solid var(--gold);
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  width: 30px;
+  padding: 4px;
+}
+
+.menu-toggle span {
+  display: block;
+  height: 1px;
+  background: var(--white);
+  margin: 6px 0;
 }
 
 /* STARTSEITE */
 
 .hero {
   position: relative;
-  min-height: 85vh;
+  min-height: 680px;
+  min-height: 85svh;
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  background: #111;
-  color: white;
-  padding: 70px 20px;
   overflow: hidden;
+  background: #111;
 }
 
 .hero-image {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  right: 0;
+  top: 0;
+  width: 62%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
-  filter: grayscale(100%);
+  object-position: center 28%;
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    180deg,
-    rgba(0,0,0,.25),
-    rgba(0,0,0,.65)
+    90deg,
+    #111 0%,
+    rgba(17,17,17,.98) 20%,
+    rgba(17,17,17,.75) 43%,
+    rgba(17,17,17,.08) 100%
   );
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
+  padding: 70px 0;
 }
 
-.hero p {
-  color: #eee;
-  font-size: 18px;
-}
-
-h1, h2, h3 {
-  font-family: Georgia, serif;
-  font-weight: 400;
-  line-height: 1.12;
-}
-
-h1 {
-  font-size: clamp(54px, 12vw, 150px);
+.hero h1 {
+  font-size: clamp(70px, 10vw, 145px);
+  letter-spacing: -.045em;
   margin: 20px 0;
 }
 
-h2 {
-  font-size: clamp(36px, 6vw, 68px);
-  margin: 10px 0 32px;
+.hero-description {
+  font-size: clamp(15px, 2vw, 20px);
+  color: #ddd;
+  margin: 0 0 30px;
 }
 
-h3 {
-  font-size: 27px;
-  margin: 8px 0;
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.eyebrow {
-  font-size: 11px;
-  letter-spacing: .23em;
+.hero-bottom {
+  position: absolute;
+  bottom: 24px;
+  left: 6%;
+  color: #aaa;
+  font-size: 10px;
+  letter-spacing: .2em;
   text-transform: uppercase;
 }
 
-.cta {
-  display: inline-block;
-  border: 1px solid currentColor;
-  padding: 12px 24px;
-  text-decoration: none;
-  font-size: 12px;
-  letter-spacing: .12em;
-  margin: 15px 0;
-  transition: .25s;
-}
+/* BIOGRAFIE */
 
-.cta:hover {
-  background: #171717;
-  color: white;
-}
-
-.hero .cta:hover,
-.dark .cta:hover {
-  background: white;
-  color: black;
-}
-
-/* INHALTE */
-
-.section {
-  max-width: 1160px;
-  margin: auto;
-  padding: 90px 5%;
-  border-bottom: 1px solid #ddd;
-}
-
-.intro {
-  max-width: 760px;
-  font-size: 19px;
-}
-
-.grid {
+.bio-layout {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%,260px),1fr)
-  );
-  gap: 25px;
+  grid-template-columns: 1fr;
+  max-width: 850px;
 }
 
-.tile {
-  border-top: 1px solid #999;
-  padding: 24px 0;
+.bio-text {
+  font-size: 18px;
 }
 
-.muted {
-  color: #666;
+.bio-text p {
+  margin: 0 0 20px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+
+.stat strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 38px;
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* AUFTRITTE */
+
+.concert-section {
+  background: var(--surface);
+}
+
+.concert-layout {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 65px;
+  align-items: start;
+}
+
+.concert-photo {
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: center;
+}
+
+.photo-caption {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .08em;
+  margin-top: 12px;
 }
 
 .event {
   display: grid;
-  grid-template-columns: 110px 1fr;
-  gap: 20px;
-  padding: 20px 0;
-  border-top: 1px solid #ddd;
+  grid-template-columns: 100px 1fr;
+  gap: 18px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+.event-date {
+  color: var(--gold);
+  font-size: 12px;
 }
 
 .event strong {
+  font-size: 16px;
   font-weight: 500;
 }
 
-/* FOTOS */
-
-img {
-  max-width: 100%;
-  display: block;
+.event p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
-.split {
+/* AUSZEICHNUNGEN */
+
+.awards-grid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 50px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.award {
+  padding: 30px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.award-year {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: .1em;
+}
+
+.award p {
+  margin-bottom: 0;
+}
+
+/* GALERIE */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.gallery-item {
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: #191919;
+  overflow: hidden;
+  text-align: left;
+}
+
+.gallery-item img {
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.035);
+}
+
+.gallery-caption {
+  display: block;
+  padding: 14px 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.96);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox img {
+  width: auto;
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 15px;
+  right: 22px;
+  background: transparent;
+  color: white;
+  border: 0;
+  font-size: 36px;
+}
+
+/* VIDEOS UND PRESSE */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.feature-grid > div {
+  padding: 15px 0;
+}
+
+/* TERMINE */
+
+.date-notice {
+  padding: 25px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+/* MUSIKUNTERRICHT */
+
+.lesson-section {
+  background: var(--surface);
+}
+
+.lesson-layout {
+  display: grid;
+  grid-template-columns: .85fr 1fr;
+  gap: 65px;
   align-items: center;
 }
 
-.artist-photo {
-  width: 100%;
-  max-height: 650px;
+.lesson-image {
+  aspect-ratio: 4/5;
   object-fit: cover;
-  filter: grayscale(100%);
 }
 
-.artist-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  margin-top: 30px;
+.instruments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 25px 0;
 }
 
-.artist-gallery figure {
-  margin: 0;
-}
-
-.artist-gallery img {
-  width: 100%;
-  aspect-ratio: 3/4;
-  object-fit: cover;
-  filter: grayscale(100%);
-  transition: filter .4s;
-}
-
-.artist-gallery img:hover {
-  filter: grayscale(0%);
-}
-
-figcaption {
+.instruments span {
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  color: var(--gold);
   font-size: 12px;
-  letter-spacing: .08em;
-  color: #666;
-  margin-top: 10px;
 }
 
 /* KONTAKT */
 
-.dark {
-  background: #111;
-  color: white;
+.contact {
+  text-align: center;
+  padding: 110px 0;
 }
 
-.dark .section {
-  border: 0;
+.contact h2 {
+  font-size: clamp(48px, 8vw, 95px);
 }
 
-.dark .muted {
-  color: #bbb;
+.contact p {
+  max-width: 580px;
+  margin: 0 auto 30px;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
 footer {
-  background: #111;
-  color: #bbb;
-  text-align: center;
-  padding: 30px;
-  font-size: 13px;
-  border-top: 1px solid #333;
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: #888;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.legal {
+  font-size: 11px;
+  color: #888;
+  margin-top: 18px;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid #888;
+  outline: 2px solid var(--gold);
   outline-offset: 4px;
 }
 
-/* MOBILE VERSION */
+/* TABLET */
+
+@media (max-width: 1050px) {
+
+  nav {
+    display: none;
+    position: fixed;
+    top: 76px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 35px 7%;
+    background: #111;
+    overflow-y: auto;
+  }
+
+  nav.open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  nav a {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    color: var(--white);
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+}
+
+/* SMARTPHONE */
 
 @media (max-width: 700px) {
 
-  header {
-    position: relative;
-    gap: 12px;
+  html {
+    scroll-padding-top: 70px;
+  }
+
+  .container {
+    width: 88%;
+  }
+
+  .header-inner {
+    min-height: 65px;
+  }
+
+  .brand {
+    font-size: 13px;
+    letter-spacing: .18em;
   }
 
   nav {
-    order: 3;
-    width: 100%;
+    top: 65px;
+  }
+
+  .header-actions {
     gap: 12px;
   }
 
   .section {
-    padding: 55px 6%;
+    padding: 58px 0;
   }
 
   .hero {
-    min-height: 75svh;
+    min-height: 650px;
+    min-height: 82svh;
+    align-items: flex-end;
   }
 
   .hero-image {
-    object-position: center 25%;
+    width: 100%;
+    height: 100%;
+    object-position: center 20%;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      0deg,
+      #111 0%,
+      rgba(17,17,17,.94) 12%,
+      rgba(17,17,17,.55) 40%,
+      rgba(17,17,17,.05) 75%,
+      rgba(17,17,17,.1) 100%
+    );
   }
 
   .hero-content {
-    width: 100%;
+    padding: 40px 0 65px;
   }
 
-  .hero p {
+  .hero h1 {
+    font-size: clamp(54px, 14vw, 90px);
+    margin: 14px 0;
+  }
+
+  .hero-description {
     font-size: 15px;
+    margin-bottom: 23px;
+  }
+
+  .hero-buttons {
+    gap: 9px;
+  }
+
+  .hero-buttons .button {
+    padding: 11px 16px;
+    font-size: 10px;
+  }
+
+  .hero-bottom {
+    display: none;
+  }
+
+  h2 {
+    margin-bottom: 24px;
+  }
+
+  .bio-text {
+    font-size: 16px;
+  }
+
+  .stats {
+    gap: 12px;
+    margin-top: 25px;
+  }
+
+  .stat strong {
+    font-size: 29px;
+  }
+
+  .stat span {
+    font-size: 11px;
+  }
+
+  .concert-layout,
+  .lesson-layout,
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .concert-photo {
+    aspect-ratio: 4/3;
+    object-position: center 28%;
   }
 
   .event {
-    grid-template-columns: 85px 1fr;
+    grid-template-columns: 78px 1fr;
     gap: 12px;
+    padding: 18px 0;
   }
 
-  .split {
+  .event-date {
+    font-size: 11px;
+  }
+
+  .awards-grid {
     grid-template-columns: 1fr;
-    gap: 25px;
-  }
-
-  .artist-gallery {
     gap: 12px;
   }
 
-  html {
-    scroll-padding-top: 15px;
+  .award {
+    padding: 22px;
+  }
+
+  .award h3 {
+    font-size: 24px;
+  }
+
+  .gallery-grid {
+    gap: 10px;
+  }
+
+  .gallery-caption {
+    font-size: 10px;
+    padding: 10px;
+  }
+
+  .lesson-image {
+    aspect-ratio: 4/3;
+    object-position: center 45%;
+  }
+
+  .contact {
+    padding: 65px 0;
+  }
+
+  .footer-inner {
+    flex-direction: column;
   }
 
 }
@@ -359,26 +756,41 @@ button:focus-visible {
 <body>
 
 <header>
+  <div class="container header-inner">
 
-<a class="brand" href="#home">TIM LITTAU</a>
+    <a class="brand" href="#home">TIM LITTAU</a>
 
-<nav aria-label="Navigation">
-  <a href="#bio" data-en="About">Biografie</a>
-  <a href="#concerts" data-en="Concerts">Auftritte</a>
-  <a href="#awards" data-en="Awards">Auszeichnungen</a>
-  <a href="#gallery" data-en="Gallery">Galerie</a>
-  <a href="#videos" data-en="Videos">Videos</a>
-  <a href="#press" data-en="Press">Presse</a>
-  <a href="#dates" data-en="Dates">Termine</a>
-  <a href="#lessons" data-en="Lessons">Unterricht</a>
-  <a href="#contact" data-en="Contact">Kontakt</a>
-</nav>
+    <nav id="navigation">
+      <a href="#bio" data-en="About">Biografie</a>
+      <a href="#concerts" data-en="Performances">Auftritte</a>
+      <a href="#awards" data-en="Awards">Auszeichnungen</a>
+      <a href="#gallery" data-en="Gallery">Galerie</a>
+      <a href="#videos" data-en="Videos">Videos</a>
+      <a href="#press" data-en="Press">Presse</a>
+      <a href="#dates" data-en="Dates">Termine</a>
+      <a href="#lessons" data-en="Lessons">Unterricht</a>
+      <a href="#contact" data-en="Contact">Kontakt</a>
+    </nav>
 
-<div>
-  <button id="de" aria-pressed="true">DE</button>
-  <button id="en" aria-pressed="false">EN</button>
-</div>
+    <div class="header-actions">
 
+      <div class="languages">
+        <button id="de" class="active" aria-pressed="true">DE</button>
+        <button id="en" aria-pressed="false">EN</button>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Menü öffnen"
+        aria-controls="navigation"
+        aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+
+  </div>
 </header>
 
 <main>
@@ -387,34 +799,48 @@ button:focus-visible {
 
 <section class="hero" id="home">
 
-  <img
-    class="hero-image"
-    src="./1000007963.jpeg"
-    alt="Tim Littau"
-    fetchpriority="high"
-  >
+  <img class="hero-image"
+    src="1000007963.jpeg"
+    alt="Tim Littau mit Akkordeon"
+    fetchpriority="high">
 
   <div class="hero-overlay"></div>
 
-  <div class="hero-content">
+  <div class="container hero-content">
 
     <span class="eyebrow"
-      data-en="Accordion · Piano">
-      Akkordeon · Klavier
+      data-en="Accordionist · Pianist">
+      Akkordeonist · Pianist
     </span>
 
     <h1>Tim Littau</h1>
 
-    <p data-en="Musician. Artist. Music educator.">
+    <p class="hero-description"
+      data-en="Musician. Artist. Music educator.">
       Musiker. Künstler. Musikpädagoge.
     </p>
 
-    <a class="cta" href="#bio"
-      data-en="Discover more">
-      Mehr entdecken
-    </a>
+    <div class="hero-buttons">
+
+      <a class="button button-filled"
+        href="#contact"
+        data-en="Booking & Contact">
+        Booking & Kontakt
+      </a>
+
+      <a class="button"
+        href="#bio"
+        data-en="Discover more">
+        Mehr entdecken
+      </a>
+
+    </div>
 
   </div>
+
+  <span class="hero-bottom">
+    Official Artist Website
+  </span>
 
 </section>
 
@@ -422,110 +848,164 @@ button:focus-visible {
 
 <section class="section" id="bio">
 
-<span class="eyebrow" data-en="01 / Biography">
-01 / Biografie
-</span>
+  <div class="container bio-layout">
 
-<h2 data-en="About me.">Über mich.</h2>
+    <span class="eyebrow" data-en="01 / Biography">
+      01 / Biografie
+    </span>
 
-<div class="split">
+    <h2 data-en="About the artist.">
+      Über mich.
+    </h2>
 
-<div>
+    <div class="bio-text">
 
-<p class="intro" data-en="Tim Littau is an accordionist and pianist from Germany. His musical journey began at the age of six with the accordion, followed by piano and percussion. He studies elementary music education at the University of Music Detmold, with piano as his secondary instrument.">
-Tim Littau ist Akkordeonist und Pianist aus Deutschland. Seine musikalische Laufbahn begann im Alter von sechs Jahren mit dem Akkordeon. Später kamen Klavier und Schlagzeug hinzu. Er studiert Elementare Musikpädagogik an der Hochschule für Musik Detmold mit dem Nebenfach Klavier.
-</p>
+      <p data-en="Tim Littau is a German accordionist, pianist and music educator. His musical journey began at the age of six with the accordion, followed by piano and percussion.">
 
-<p data-en="His musical work encompasses solo performances, chamber music, international cultural events and instrumental teaching.">
-Seine musikalische Tätigkeit umfasst Soloauftritte, kammermusikalische Projekte, internationale Kulturveranstaltungen und Instrumentalunterricht.
-</p>
+        Tim Littau ist Akkordeonist, Pianist und Musikpädagoge aus Deutschland. Seine musikalische Laufbahn begann im Alter von sechs Jahren mit dem Akkordeon. Später kamen Klavier und Schlagzeug hinzu.
 
-</div>
+      </p>
 
-<img class="artist-photo"
-src="./_DSC7022.jpeg"
-alt="Tim Littau – Künstlerportrait"
-loading="lazy">
+      <p data-en="He studies Elementary Music Education at the University of Music Detmold, with piano as his secondary instrument. His artistic work includes solo performances, chamber music and international cultural events.">
 
-</div>
+        Er studiert Elementare Musikpädagogik an der Hochschule für Musik Detmold mit dem Nebenfach Klavier. Seine künstlerische Tätigkeit umfasst Soloauftritte, kammermusikalische Projekte und internationale Kulturveranstaltungen.
+
+      </p>
+
+      <p data-en="Numerous competition awards and performances in Germany and abroad have shaped his artistic development.">
+
+        Zahlreiche Wettbewerbserfolge und Auftritte im In- und Ausland prägen seinen bisherigen musikalischen Werdegang.
+
+      </p>
+
+    </div>
+
+    <div class="stats">
+
+      <div class="stat">
+        <strong>6</strong>
+        <span data-en="Age at musical beginnings">
+          Alter bei Musikbeginn
+        </span>
+      </div>
+
+      <div class="stat">
+        <strong>2019</strong>
+        <span data-en="First competition awards">
+          Erste Wettbewerbserfolge
+        </span>
+      </div>
+
+      <div class="stat">
+        <strong>HfM</strong>
+        <span>Detmold</span>
+      </div>
+
+    </div>
+
+  </div>
 
 </section>
 
 <!-- AUFTRITTE -->
 
-<section class="section" id="concerts">
+<section class="section concert-section" id="concerts">
 
-<span class="eyebrow" data-en="02 / Performances">
-02 / Auftritte
-</span>
+  <div class="container">
 
-<h2 data-en="Selected performances.">
-Ausgewählte Auftritte.
-</h2>
+    <span class="eyebrow" data-en="02 / Performances">
+      02 / Auftritte
+    </span>
 
-<div class="split">
+    <h2 data-en="Selected performances.">
+      Auf der Bühne.
+    </h2>
 
-<div>
+    <div class="concert-layout">
 
-<div class="event">
-<span>12.12.2026</span>
-<div>
-<strong>Christmas Charity Ball</strong>
-<div class="muted" data-en="Hotel Schweizerhof Lucerne, Switzerland · Accordion solo and duo">
-Hotel Schweizerhof Luzern, Schweiz · Akkordeon solo und Duo
-</div>
-</div>
-</div>
+      <div>
 
-<div class="event">
-<span>06.12.2026</span>
-<div>
-<strong data-en="Christmas market Lüdinghausen">
-Adventsmarkt Lüdinghausen
-</strong>
-<div class="muted" data-en="Solo performance">
-Soloauftritt
-</div>
-</div>
-</div>
+        <div class="event">
+          <span class="event-date">12.12.2026</span>
+          <div>
+            <strong>Christmas Charity Ball</strong>
+            <p data-en="Hotel Schweizerhof Lucerne, Switzerland · Accordion solo and duo">
+              Hotel Schweizerhof Luzern, Schweiz · Akkordeon solo und Duo
+            </p>
+          </div>
+        </div>
 
-<div class="event">
-<span>2026</span>
-<div>
-<strong data-en="Prizewinners' concert, Hamburg">
-Preisträgerkonzert Hamburg
-</strong>
-</div>
-</div>
+        <div class="event">
+          <span class="event-date">06.12.2026</span>
+          <div>
+            <strong data-en="Christmas Market Lüdinghausen">
+              Adventsmarkt Lüdinghausen
+            </strong>
+            <p data-en="Solo performance">
+              Soloauftritt
+            </p>
+          </div>
+        </div>
 
-<div class="event">
-<span>2024</span>
-<div><strong>Liebfrauenkirche Düsseldorf</strong></div>
-</div>
+        <div class="event">
+          <span class="event-date">10.05.2026</span>
+          <div>
+            <strong data-en="Prizewinners' Concert">
+              Preisträgerkonzert
+            </strong>
+            <p>Hamburg</p>
+          </div>
+        </div>
 
-<div class="event">
-<span>2023</span>
-<div><strong>Laeiszhalle Hamburg</strong></div>
-</div>
+        <div class="event">
+          <span class="event-date">2025</span>
+          <div>
+            <strong>Laeiszhalle Hamburg</strong>
+          </div>
+        </div>
 
-<div class="event">
-<span>2022–2025</span>
-<div>
-<strong>Jarmarka</strong>
-<div class="muted" data-en="International cultural festival · Selected appearances">
-Internationales Kulturfestival · Ausgewählte Auftritte
-</div>
-</div>
-</div>
+        <div class="event">
+          <span class="event-date">2024</span>
+          <div>
+            <strong>Liebfrauenkirche Düsseldorf</strong>
+          </div>
+        </div>
 
-</div>
+        <div class="event">
+          <span class="event-date">2023</span>
+          <div>
+            <strong>Laeiszhalle Hamburg</strong>
+          </div>
+        </div>
 
-<img class="artist-photo"
-src="./1000007964.jpeg"
-alt="Tim Littau live"
-loading="lazy">
+        <div class="event">
+          <span class="event-date">2022–2025</span>
+          <div>
+            <strong>Jarmarka</strong>
+            <p data-en="International cultural festival">
+              Internationales Kulturfestival
+            </p>
+          </div>
+        </div>
 
-</div>
+      </div>
+
+      <div>
+
+        <img class="concert-photo"
+          src="1000007964.jpeg"
+          alt="Tim Littau bei einem Bühnenauftritt"
+          loading="lazy">
+
+        <div class="photo-caption">
+          Tim Littau · Live Performance
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
 
 </section>
 
@@ -533,43 +1013,47 @@ loading="lazy">
 
 <section class="section" id="awards">
 
-<span class="eyebrow" data-en="03 / Awards">
-03 / Auszeichnungen
-</span>
+  <div class="container">
 
-<h2 data-en="Awards & recognition.">
-Musikalische Erfolge.
-</h2>
+    <span class="eyebrow" data-en="03 / Awards">
+      03 / Auszeichnungen
+    </span>
 
-<div class="grid">
+    <h2 data-en="Awards & recognition.">
+      Musikalische Erfolge.
+    </h2>
 
-<article class="tile">
-<span class="eyebrow">2024</span>
-<h3>International European Music Competition</h3>
-<p data-en="First prize">1. Preis</p>
-</article>
+    <div class="awards-grid">
 
-<article class="tile">
-<span class="eyebrow">2019–2026</span>
-<h3>Hamburger Instrumental-Wettbewerb</h3>
-<p data-en="Multiple first prizes">
-Mehrfache erste Preise
-</p>
-</article>
+      <article class="award">
+        <span class="award-year">2024</span>
+        <h3>International European Music Competition</h3>
+        <p data-en="First Prize">1. Preis</p>
+      </article>
 
-<article class="tile">
-<span class="eyebrow">2019</span>
-<h3>Jugend musiziert</h3>
-<p data-en="First prize">1. Preis</p>
-</article>
+      <article class="award">
+        <span class="award-year">2019 – 2025</span>
+        <h3>Hamburger Instrumental-Wettbewerb</h3>
+        <p data-en="Multiple first prizes, including distinctions">
+          Mehrfache erste Preise, darunter mit Auszeichnung
+        </p>
+      </article>
 
-<article class="tile">
-<span class="eyebrow">2021</span>
-<h3>Accordion Star International</h3>
-<p data-en="Ninth place">9. Platz</p>
-</article>
+      <article class="award">
+        <span class="award-year">2019</span>
+        <h3>Jugend musiziert</h3>
+        <p data-en="First Prize">1. Preis</p>
+      </article>
 
-</div>
+      <article class="award">
+        <span class="award-year">2021</span>
+        <h3>Accordion Star International</h3>
+        <p data-en="Ninth place">9. Platz</p>
+      </article>
+
+    </div>
+
+  </div>
 
 </section>
 
@@ -577,93 +1061,116 @@ Mehrfache erste Preise
 
 <section class="section" id="gallery">
 
-<span class="eyebrow" data-en="04 / Gallery">
-04 / Galerie
-</span>
+  <div class="container">
 
-<h2 data-en="Moments on stage.">
-Momente auf der Bühne.
-</h2>
+    <span class="eyebrow" data-en="04 / Gallery">
+      04 / Galerie
+    </span>
 
-<div class="artist-gallery">
+    <h2 data-en="Behind the music.">
+      Musikalische Einblicke.
+    </h2>
 
-<figure>
-<img src="./_DSC7022.jpeg"
-alt="Tim Littau – Künstlerportrait"
-loading="lazy">
-<figcaption data-en="Artist portrait">
-Künstlerportrait
-</figcaption>
-</figure>
+    <div class="gallery-grid">
 
-<figure>
-<img src="./1000007963.jpeg"
-alt="Tim Littau"
-loading="lazy">
-<figcaption>Tim Littau</figcaption>
-</figure>
+      <button class="gallery-item"
+        onclick="openPhoto('1000007963.jpeg', 'Tim Littau – Accordion')">
 
-<figure>
-<img src="./1000007964.jpeg"
-alt="Tim Littau live"
-loading="lazy">
-<figcaption data-en="Live performance">
-Live-Auftritt
-</figcaption>
-</figure>
+        <img src="1000007963.jpeg"
+          alt="Tim Littau – Akkordeonportrait"
+          loading="lazy">
 
-<figure>
-<img src="./IMG_3296.jpeg"
-alt="Tim Littau – Musik"
-loading="lazy">
-<figcaption data-en="Musical impressions">
-Musikalische Eindrücke
-</figcaption>
-</figure>
+        <span class="gallery-caption"
+          data-en="Artist portrait · Accordion">
+          Künstlerportrait · Akkordeon
+        </span>
 
-</div>
+      </button>
 
-</section>
+      <button class="gallery-item"
+        onclick="openPhoto('1000007964.jpeg', 'Tim Littau – Live')">
 
-<!-- VIDEOS -->
+        <img src="1000007964.jpeg"
+          alt="Tim Littau – Bühnenauftritt"
+          loading="lazy">
 
-<section class="section" id="videos">
+        <span class="gallery-caption">
+          Live Performance
+        </span>
 
-<span class="eyebrow">05 / Videos</span>
+      </button>
 
-<h2 data-en="Listen & watch.">
-Musik erleben.
-</h2>
+      <button class="gallery-item"
+        onclick="openPhoto('IMG_3296.jpeg', 'Tim Littau – Piano')">
 
-<p data-en="Concert recordings and musical impressions are available on Instagram. More videos will be added here.">
-Konzertaufnahmen und musikalische Eindrücke findest du auf Instagram. Weitere Videos werden hier ergänzt.
-</p>
+        <img src="IMG_3296.jpeg"
+          alt="Tim Littau am Flügel"
+          loading="lazy">
 
-<a class="cta"
-href="https://www.instagram.com/musictim.official/"
-target="_blank"
-rel="noopener noreferrer"
-data-en="Watch on Instagram">
-Auf Instagram ansehen
-</a>
+        <span class="gallery-caption"
+          data-en="Artist portrait · Piano">
+          Künstlerportrait · Klavier
+        </span>
+
+      </button>
+
+    </div>
+
+  </div>
 
 </section>
 
-<!-- PRESSE -->
+<!-- VIDEOS UND PRESSE -->
 
-<section class="section" id="press">
+<section class="section">
 
-<span class="eyebrow" data-en="06 / Press">
-06 / Presse
-</span>
+  <div class="container feature-grid">
 
-<h2 data-en="Press & publications.">
-Presse und Veröffentlichungen.
-</h2>
+    <div id="videos">
 
-<p data-en="Selected press articles and official concert programmes will be published here.">
-Hier erscheinen ausgewählte Presseberichte und offizielle Konzertprogramme.
-</p>
+      <span class="eyebrow">05 / Videos</span>
+
+      <h2 data-en="Listen & watch.">
+        Musik erleben.
+      </h2>
+
+      <p data-en="Discover concert recordings, musical interpretations and insights into my artistic work.">
+        Konzertaufnahmen, musikalische Interpretationen und Einblicke in meine künstlerische Arbeit.
+      </p>
+
+      <a class="button"
+        href="https://www.instagram.com/musictim.official/"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-en="Watch on Instagram">
+        Auf Instagram ansehen
+      </a>
+
+    </div>
+
+    <div id="press">
+
+      <span class="eyebrow" data-en="06 / Press">
+        06 / Presse
+      </span>
+
+      <h2 data-en="Press & media.">
+        Presse & Medien.
+      </h2>
+
+      <p data-en="Press enquiries, artist information and concert-related media requests are welcome.">
+        Für Presseanfragen, Künstlerinformationen und Material zu Konzerten stehe ich gerne zur Verfügung.
+      </p>
+
+      <a class="button"
+        href="#contact"
+        data-en="Press enquiries">
+        Presseanfragen
+      </a>
+
+    </div>
+
+  </div>
 
 </section>
 
@@ -671,111 +1178,171 @@ Hier erscheinen ausgewählte Presseberichte und offizielle Konzertprogramme.
 
 <section class="section" id="dates">
 
-<span class="eyebrow" data-en="07 / Upcoming dates">
-07 / Kommende Termine
-</span>
+  <div class="container">
 
-<h2 data-en="Upcoming concerts.">
-Nächste Konzerte.
-</h2>
+    <span class="eyebrow" data-en="07 / Upcoming dates">
+      07 / Termine
+    </span>
 
-<p data-en="New concert dates will be announced here.">
-Neue Konzerttermine werden hier bekannt gegeben.
-</p>
+    <h2 data-en="Upcoming concerts.">
+      Nächste Konzerte.
+    </h2>
+
+    <div class="date-notice"
+      data-en="New concert dates will be announced here soon.">
+      Neue Konzerttermine werden hier bekannt gegeben.
+    </div>
+
+  </div>
 
 </section>
 
 <!-- MUSIKUNTERRICHT -->
 
-<section class="section" id="lessons">
+<section class="section lesson-section" id="lessons">
 
-<span class="eyebrow" data-en="08 / Music lessons">
-08 / Musikunterricht
-</span>
+  <div class="container lesson-layout">
 
-<h2 data-en="Learning music.">
-Musik lernen.
-</h2>
+    <img class="lesson-image"
+      src="IMG_3296.jpeg"
+      alt="Tim Littau am weißen Flügel"
+      loading="lazy">
 
-<div class="split">
+    <div>
 
-<div>
+      <span class="eyebrow" data-en="08 / Music lessons">
+        08 / Musikunterricht
+      </span>
 
-<p class="intro" data-en="Individual instrumental lessons in piano, keyboard and drums. Musical development, creativity and enjoyment are central to my teaching.">
-Individueller Instrumentalunterricht in Klavier, Keyboard und Schlagzeug. Musikalische Entwicklung, Kreativität und Freude am Musizieren stehen im Mittelpunkt.
-</p>
+      <h2 data-en="Learning music.">
+        Musik lernen.
+      </h2>
 
-<a class="cta" href="#contact"
-data-en="Ask about lessons">
-Unterricht anfragen
-</a>
+      <p data-en="Individual instrumental lessons with a focus on musical development, creativity and the enjoyment of making music.">
+        Individueller Instrumentalunterricht mit dem Fokus auf musikalischer Entwicklung, Kreativität und Freude am Musizieren.
+      </p>
 
-</div>
+      <div class="instruments">
+        <span data-en="Piano">Klavier</span>
+        <span>Keyboard</span>
+        <span data-en="Accordion">Akkordeon</span>
+        <span data-en="Drums">Schlagzeug</span>
+      </div>
 
-<img class="artist-photo"
-src="./IMG_3296.jpeg"
-alt="Tim Littau – Musik"
-loading="lazy">
+      <a class="button"
+        href="#contact"
+        data-en="Ask about lessons">
+        Unterricht anfragen
+      </a>
 
-</div>
+    </div>
+
+  </div>
 
 </section>
 
 <!-- KONTAKT -->
 
-<div class="dark">
+<section class="contact" id="contact">
 
-<section class="section" id="contact">
+  <div class="container">
 
-<span class="eyebrow" data-en="09 / Contact">
-09 / Kontakt
-</span>
+    <span class="eyebrow" data-en="09 / Booking & Contact">
+      09 / Booking & Kontakt
+    </span>
 
-<h2>Let's connect.</h2>
+    <h2>Let's connect.</h2>
 
-<p data-en="Concert enquiries, collaborations and music lessons: please contact me via Instagram.">
-Konzertanfragen, Kooperationen und Musikunterricht: Kontaktiere mich gerne über Instagram.
-</p>
+    <p data-en="For concert bookings, cultural events, artistic collaborations and music lessons, feel free to get in touch.">
+      Für Konzertanfragen, Kulturveranstaltungen, musikalische Kooperationen und Instrumentalunterricht freue ich mich über deine Nachricht.
+    </p>
 
-<a class="cta"
-href="https://www.instagram.com/musictim.official/"
-target="_blank"
-rel="noopener noreferrer">
-@musictim.official
-</a>
+    <div class="contact-links">
 
-<p class="muted"
-data-en="Legal notice and privacy information will be added.">
-Impressum und Datenschutzhinweise werden ergänzt.
-</p>
+      <a class="button button-filled"
+        href="https://www.instagram.com/musictim.official/"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-en="Get in touch">
+        Kontakt aufnehmen
+      </a>
+
+    </div>
+
+    <p style="margin-top:20px;font-size:12px;">
+      @musictim.official
+    </p>
+
+  </div>
 
 </section>
 
-</div>
-
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-© <span id="year">2026</span> Tim Littau
+
+  <div class="container">
+
+    <div class="footer-inner">
+
+      <span>© <span id="year">2026</span> Tim Littau</span>
+
+      <span>Accordionist · Pianist · Music Educator</span>
+
+    </div>
+
+    <div class="legal"
+      data-en="Legal notice and privacy information still need to be added.">
+      Impressum und Datenschutzhinweise sind noch zu ergänzen.
+    </div>
+
+  </div>
+
 </footer>
+
+<!-- BILDANSICHT -->
+
+<div class="lightbox" id="lightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Bildansicht">
+
+  <button class="lightbox-close"
+    id="lightboxClose"
+    onclick="closePhoto()"
+    aria-label="Bild schließen">
+    &times;
+  </button>
+
+  <img id="lightboxImage" alt="">
+
+</div>
 
 <script>
 
-const items = [
-  ...document.querySelectorAll('[data-en]')
-];
+/* SPRACHWECHSEL */
 
-items.forEach(el => {
-  el.dataset.de = el.textContent.trim();
+const translations = document.querySelectorAll('[data-en]');
+
+translations.forEach(element => {
+  element.dataset.de = element.textContent.trim();
 });
 
-function language(lang) {
+function setLanguage(lang) {
 
   document.documentElement.lang = lang;
 
-  items.forEach(el => {
-    el.textContent = el.dataset[lang];
+  translations.forEach(element => {
+    element.textContent = element.dataset[lang];
   });
+
+  document.getElementById('de')
+    .classList.toggle('active', lang === 'de');
+
+  document.getElementById('en')
+    .classList.toggle('active', lang === 'en');
 
   document.getElementById('de')
     .setAttribute('aria-pressed', lang === 'de');
@@ -783,20 +1350,133 @@ function language(lang) {
   document.getElementById('en')
     .setAttribute('aria-pressed', lang === 'en');
 
-  document.title = lang === 'en'
-    ? 'Tim Littau | Accordionist & Pianist'
-    : 'Tim Littau | Akkordeonist & Pianist';
+  document.title = lang === 'de'
+    ? 'Tim Littau | Akkordeonist & Pianist'
+    : 'Tim Littau | Accordionist & Pianist';
+
+  menuToggle.setAttribute('aria-label',
+    lang === 'de' ? 'Menü umschalten' : 'Toggle menu');
+
+  document.getElementById('lightboxClose')
+    .setAttribute('aria-label',
+      lang === 'de' ? 'Bild schließen' : 'Close image');
+
+  try {
+    localStorage.setItem('language', lang);
+  } catch (error) {}
 
 }
 
-document.getElementById('de').onclick =
-  () => language('de');
+/* MOBILES MENÜ */
 
-document.getElementById('en').onclick =
-  () => language('en');
+const menuToggle = document.getElementById('menuToggle');
+const navigation = document.getElementById('navigation');
+
+function closeMenu() {
+
+  navigation.classList.remove('open');
+
+  document.body.classList.remove('menu-open');
+
+  menuToggle.setAttribute('aria-expanded', 'false');
+
+}
+
+menuToggle.addEventListener('click', () => {
+
+  const isOpen = navigation.classList.toggle('open');
+
+  document.body.classList.toggle('menu-open', isOpen);
+
+  menuToggle.setAttribute('aria-expanded', isOpen);
+
+});
+
+navigation.querySelectorAll('a').forEach(link => {
+
+  link.addEventListener('click', closeMenu);
+
+});
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 1050) closeMenu();
+});
+
+/* GALERIE */
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+
+let previousFocus = null;
+
+function openPhoto(src, alt) {
+
+  previousFocus = document.activeElement;
+
+  lightboxImage.src = src;
+
+  lightboxImage.alt = alt;
+
+  lightbox.classList.add('open');
+
+  document.body.style.overflow = 'hidden';
+
+  document.getElementById('lightboxClose').focus();
+
+}
+
+function closePhoto() {
+
+  lightbox.classList.remove('open');
+
+  document.body.style.overflow = '';
+
+  if (previousFocus) previousFocus.focus();
+
+}
+
+lightbox.addEventListener('click', event => {
+
+  if (event.target === lightbox) closePhoto();
+
+});
+
+document.addEventListener('keydown', event => {
+
+  if (event.key === 'Escape') {
+
+    if (lightbox.classList.contains('open')) {
+      closePhoto();
+    } else {
+      closeMenu();
+    }
+
+  }
+
+  if (event.key === 'Tab' &&
+      lightbox.classList.contains('open')) {
+    event.preventDefault();
+    document.getElementById('lightboxClose').focus();
+  }
+
+});
+
+/* INITIALISIERUNG */
+
+document.getElementById('de').onclick = () => setLanguage('de');
+
+document.getElementById('en').onclick = () => setLanguage('en');
 
 document.getElementById('year').textContent =
   new Date().getFullYear();
+
+let savedLanguage = 'de';
+
+try {
+  savedLanguage = localStorage.getItem('language') || 'de';
+} catch (error) {}
+
+setLanguage(savedLanguage === 'en' ? 'en' : 'de');
 
 </script>
 
