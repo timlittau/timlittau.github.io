@@ -14,3 +14,164 @@
 <section class="section" id="lessons"><span class="eyebrow" data-en="08 / Music lessons">08 / Musikunterricht</span><h2 data-en="Learning music.">Musik lernen.</h2><p class="intro" data-en="Individual instrumental lessons in piano, keyboard and drums. Musical development, creativity and enjoyment are central to my teaching.">Individueller Instrumentalunterricht in Klavier, Keyboard und Schlagzeug. Musikalische Entwicklung, Kreativität und Freude am Musizieren stehen im Mittelpunkt.</p><a class="cta" href="#contact" data-en="Ask about lessons">Unterricht anfragen</a></section>
 <div class="dark"><section class="section" id="contact"><span class="eyebrow" data-en="09 / Contact">09 / Kontakt</span><h2>Let's connect.</h2><p data-en="Concert enquiries, collaborations and music lessons: please contact me via Instagram.">Konzertanfragen, Kooperationen und Musikunterricht: Kontaktiere mich gerne über Instagram.</p><a class="cta" href="https://www.instagram.com/musictim.official/">@musictim.official</a><p class="muted" data-en="Legal notice and privacy information: to be completed before professional public use.">Impressum und Datenschutzhinweise: vor professioneller öffentlicher Nutzung zu ergänzen.</p></section></div></main><footer>© <span id="year">2026</span> Tim Littau</footer>
 <script>const items=[...document.querySelectorAll('[data-en]')];items.forEach(el=>el.dataset.de=el.textContent);function language(lang){document.documentElement.lang=lang;items.forEach(el=>el.textContent=el.dataset[lang]);document.getElementById('de').setAttribute('aria-pressed',lang==='de');document.getElementById('en').setAttribute('aria-pressed',lang==='en');document.title=lang==='en'?'Tim Littau | Accordionist & Pianist':'Tim Littau | Akkordeonist & Pianist';}document.getElementById('de').onclick=()=>language('de');document.getElementById('en').onclick=()=>language('en');document.getElementById('year').textContent=new Date().getFullYear();</script></body></html>
+<style>
+
+.hero {
+
+  position: relative;
+
+  min-height: 85vh;
+
+  background: #111;
+
+  isolation: isolate;
+
+  overflow: hidden;
+
+  color: white;
+
+}
+
+.hero::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background: url('_DSC7022.jpeg') center 35% / cover no-repeat;
+
+  filter: grayscale(100%);
+
+  z-index: -2;
+
+}
+
+.hero::after {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.15));
+
+  z-index: -1;
+
+}
+
+.artist-photo {
+
+  width: 100%;
+
+  max-width: 440px;
+
+  height: auto;
+
+  display: block;
+
+  margin: 30px auto;
+
+  filter: grayscale(100%);
+
+}
+
+.artist-gallery {
+
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 16px;
+
+  margin-top: 30px;
+
+}
+
+.artist-gallery img {
+
+  width: 100%;
+
+  height: 100%;
+
+  aspect-ratio: 3/4;
+
+  object-fit: cover;
+
+}
+
+@media (max-width: 600px) {
+
+  .hero::after {
+
+    background: linear-gradient(0deg, rgba(0,0,0,.85), rgba(0,0,0,.2));
+
+  }
+
+  .hero {
+
+    min-height: 75vh;
+
+  }
+
+}
+
+</style>
+
+<script>
+
+function addPhoto(section, file, description) {
+
+  const target = document.getElementById(section);
+
+  if (!target) return;
+
+  const img = document.createElement('img');
+
+  img.src = file;
+
+  img.alt = description;
+
+  img.className = 'artist-photo';
+
+  img.loading = 'lazy';
+
+  target.appendChild(img);
+
+}
+
+addPhoto('bio', '1000007963.jpeg', 'Tim Littau – Akkordeon');
+
+addPhoto('concerts', '1000007964.jpeg', 'Tim Littau live');
+
+addPhoto('lessons', 'IMG_3296.jpeg', 'Tim Littau am Flügel');
+
+const gallery = document.getElementById('gallery');
+
+if (gallery) {
+
+  const photos = document.createElement('div');
+
+  photos.className = 'artist-gallery';
+
+  ['_DSC7022.jpeg', '1000007963.jpeg', '1000007964.jpeg', 'IMG_3296.jpeg'].forEach(file => {
+
+    const img = document.createElement('img');
+
+    img.src = file;
+
+    img.alt = 'Tim Littau – Künstlerportfolio';
+
+    img.loading = 'lazy';
+
+    photos.appendChild(img);
+
+  });
+
+  gallery.appendChild(photos);
+
+}
+
+</script>
